@@ -4,6 +4,8 @@ How to take the focusing mechanism in this repository and introduce it into a la
 Multiplatform monorepo without a flag day, without a second project graph, and without claiming
 results you have not measured.
 
+**English** · [Português (Brasil)](production-adoption.pt-BR.md)
+
 The target shape assumed throughout: 500 or more Gradle subprojects, features split into `api`,
 `impl`, `test` and `sample` modules, convention plugins already living in an included build, and a
 `settings.gradle(.kts)` that is either a long list of `include(...)` calls, a loop over directories,

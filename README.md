@@ -1,5 +1,7 @@
 # gradle-kmp-focus
 
+**English** · [Português (Brasil)](README.pt-BR.md)
+
 Focused project loading for a large Kotlin Multiplatform Gradle build, using **only Gradle's public
 `Settings` API** and no third-party focusing plugin.
 
