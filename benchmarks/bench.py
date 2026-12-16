@@ -18,6 +18,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import csv
 import os
 import re
@@ -97,6 +98,31 @@ def run_gradle(args, log_path, env):
     }
 
 
+PUBLISH_TASK = "publishAllPublicationsToLocalStagingRepository"
+
+
+def staged_fingerprint(directory):
+    """(file count, digest) of a staged Maven repository, ignoring volatile maven-metadata
+    timestamps, so the output of two publish runs can be compared exactly."""
+    entries = []
+    for root, _dirs, files in os.walk(directory):
+        for name in sorted(files):
+            path = os.path.join(root, name)
+            rel = os.path.relpath(path, directory)
+            if name.startswith("maven-metadata"):
+                entries.append((rel, "skipped-volatile"))
+                continue
+            digest = hashlib.sha256()
+            with open(path, "rb") as handle:
+                for chunk in iter(lambda: handle.read(65536), b""):
+                    digest.update(chunk)
+            entries.append((rel, digest.hexdigest()))
+    entries.sort()
+    overall = hashlib.sha256(
+        "\n".join("%s %s" % entry for entry in entries).encode("utf-8")).hexdigest()
+    return len(entries), overall, entries
+
+
 def scenario_commands(scenario, target):
     """Returns (full_args, focused_args, prepare) for a scenario."""
     focus_args = ["-Pfocus=" + target]
@@ -108,6 +134,13 @@ def scenario_commands(scenario, target):
     if scenario == "cold":
         task = [":%s-test:jvmTest" % target, ":%s-test:jsNodeTest" % target]
         return task, focus_args + task, "cold"
+    if scenario == "publish":
+        # The same single task, publishing the same module to a local file repository. The
+        # staging directory is replaced per run by the caller, so the publish task is never
+        # up to date and both variants do byte-identical work; the only difference left is
+        # how many projects Gradle configured to get there.
+        task = [":%s-api:%s" % (target, PUBLISH_TASK)]
+        return task, focus_args + task, "publish"
     raise SystemExit("unknown scenario " + scenario)
 
 
@@ -122,7 +155,8 @@ def summarize(values):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--scenario", default="config", choices=["config", "noop", "cold", "all"])
+    parser.add_argument("--scenario", default="config",
+                        choices=["config", "noop", "cold", "publish", "all"])
     parser.add_argument("--runs", type=int, default=5)
     parser.add_argument("--target", default=TARGET)
     parser.add_argument("--out", default=os.path.join(REPO, "benchmarks", "results"))
@@ -130,7 +164,8 @@ def main(argv=None):
     parser.add_argument("--online", dest="offline", action="store_false")
     args = parser.parse_args(argv)
 
-    scenarios = ["config", "noop", "cold"] if args.scenario == "all" else [args.scenario]
+    scenarios = (["config", "noop", "cold", "publish"]
+                 if args.scenario == "all" else [args.scenario])
     os.makedirs(args.out, exist_ok=True)
     logs = os.path.join(args.out, "logs")
     os.makedirs(logs, exist_ok=True)
@@ -161,11 +196,26 @@ def main(argv=None):
             full_args = full_args + ["--offline"]
             focused_args = focused_args + ["--offline"]
 
+        # For the publish scenario every run gets its own empty file repository, so no run can
+        # be up to date because of a previous one and both variants write the same artifacts
+        # from scratch. The fingerprints are compared afterwards.
+        staged = {}
+
+        def with_staging(variant_args, variant, label):
+            if prepare_mode != "publish":
+                return variant_args, None
+            rel = os.path.join("build", "staging-bench", "%s-%s" % (variant, label))
+            target_dir = os.path.join(REPO, rel)
+            shutil.rmtree(target_dir, ignore_errors=True)
+            os.makedirs(target_dir, exist_ok=True)
+            return variant_args + ["-Pfocus.stagingDir=" + rel], target_dir
+
         # warm-up round, discarded: fills the daemon, Kotlin caches and node/yarn setup
         for variant, variant_args in (("full", full_args), ("focused", focused_args)):
             if prepare:
                 prepare()
-            run_gradle(variant_args, os.path.join(logs, "%s-%s-warmup.log" % (scenario, variant)), env)
+            warm_args, _ = with_staging(variant_args, variant, "warmup")
+            run_gradle(warm_args, os.path.join(logs, "%s-%s-warmup.log" % (scenario, variant)), env)
 
         for index in range(args.runs):
             pair = [("full", full_args), ("focused", focused_args)]
@@ -174,17 +224,47 @@ def main(argv=None):
             for variant, variant_args in pair:
                 if prepare:
                     prepare()
+                run_args, staging_dir = with_staging(variant_args, variant, str(index + 1))
                 log_path = os.path.join(logs, "%s-%s-%d.log" % (scenario, variant, index + 1))
-                result = run_gradle(variant_args, log_path, env)
+                result = run_gradle(run_args, log_path, env)
+                if staging_dir:
+                    count, digest, entries = staged_fingerprint(staging_dir)
+                    staged.setdefault(variant, []).append((count, digest, entries))
                 result.update({"scenario": scenario, "variant": variant, "run": index + 1,
                                "order": pair.index((variant, variant_args)),
-                               "command": " ".join(variant_args)})
+                               "command": " ".join(run_args)})
                 rows.append(result)
                 print("%-7s %-7s run %d: %s %6d ms  tasks_exec=%d included=%d"
                       % (scenario, variant, index + 1, result["status"], result["wall_ms"],
                          result["tasks_executed"], result["included_projects"]))
                 if result["exit_code"] != 0:
                     print("  !! non-zero exit, see " + result["log"])
+
+        if prepare_mode == "publish" and staged.get("full") and staged.get("focused"):
+            full_counts = {item[1] for item in staged["full"]}
+            focused_counts = {item[1] for item in staged["focused"]}
+            parity_path = os.path.join(args.out, "publish-output-parity.txt")
+            with open(parity_path, "w", encoding="utf-8") as handle:
+                handle.write("# Does the focused publish write exactly what the full publish writes?\n")
+                handle.write("# sha256 over (relative path, file sha256) for every staged file;\n")
+                handle.write("# maven-metadata*.xml is excluded because it embeds a timestamp.\n\n")
+                for variant in ("full", "focused"):
+                    for run_index, (count, digest, _entries) in enumerate(staged[variant], start=1):
+                        handle.write("%-8s run %d: %3d files  %s\n" % (variant, run_index, count, digest))
+                identical = full_counts == focused_counts and len(full_counts) == 1
+                handle.write("\nidentical output: %s\n" % ("yes" if identical else "NO"))
+                if not identical:
+                    handle.write("full digests   : %s\nfocused digests: %s\n"
+                                 % (sorted(full_counts), sorted(focused_counts)))
+                else:
+                    handle.write("files per run  : %d\n" % staged["full"][0][0])
+                    handle.write("\nstaged files:\n")
+                    for rel, digest in staged["full"][0][2]:
+                        handle.write("  %s  %s\n" % (digest[:16], rel))
+            print("publish output parity: %s -> %s"
+                  % ("identical" if identical else "DIFFERENT", os.path.relpath(parity_path, REPO)))
+            if not identical:
+                print("  !! the two variants did not publish the same bytes; the timing is not comparable")
 
     csv_path = os.path.join(args.out, "runs.csv")
     fieldnames = ["scenario", "variant", "run", "order", "command", "status", "exit_code",

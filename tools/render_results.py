@@ -24,6 +24,9 @@ SCENARIO_LABEL = {
              "the same tasks with nothing to do: configuration plus up-to-date checking"),
     "cold": ("Cold compile (`jvmTest`, `jsNodeTest`)",
              "closure outputs deleted first, so both variants compile and test exactly the same modules"),
+    "publish": ("Maven publish (`publishAllPublicationsToLocalStagingRepository`)",
+                "the same module published to a fresh local file repository per run; both variants "
+                "execute 13 tasks and write a byte-identical 80-file repository, verified by digest"),
 }
 
 
@@ -49,7 +52,7 @@ def bench_table(rows: list[dict]) -> str:
     if not ok:
         return "_No benchmark results found; run `python3 benchmarks/bench.py --scenario all`._"
     out = []
-    for scenario in ("config", "noop", "cold"):
+    for scenario in ("config", "noop", "cold", "publish"):
         title, note = SCENARIO_LABEL[scenario]
         full = [int(r["wall_ms"]) for r in ok if r["scenario"] == scenario and r["variant"] == "full"]
         focused = [int(r["wall_ms"]) for r in ok if r["scenario"] == scenario and r["variant"] == "focused"]
@@ -79,7 +82,7 @@ def bench_summary(rows: list[dict]) -> str:
         return ""
     out = ["| scenario | full build | focused build | projects configured |",
            "| --- | --- | --- | --- |"]
-    for scenario in ("config", "noop", "cold"):
+    for scenario in ("config", "noop", "cold", "publish"):
         full = [int(r["wall_ms"]) for r in ok if r["scenario"] == scenario and r["variant"] == "full"]
         focused = [int(r["wall_ms"]) for r in ok if r["scenario"] == scenario and r["variant"] == "focused"]
         if not full or not focused:

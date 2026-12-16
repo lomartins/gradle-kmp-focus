@@ -1,0 +1,99 @@
+# Does the focused publish write exactly what the full publish writes?
+# sha256 over (relative path, file sha256) for every staged file;
+# maven-metadata*.xml is excluded because it embeds a timestamp.
+
+full     run 1:  80 files  d3ab1c0d065683b601a8419f1e82271d2d63edf6ecd175e45aee0abab35db3c2
+full     run 2:  80 files  d3ab1c0d065683b601a8419f1e82271d2d63edf6ecd175e45aee0abab35db3c2
+full     run 3:  80 files  d3ab1c0d065683b601a8419f1e82271d2d63edf6ecd175e45aee0abab35db3c2
+full     run 4:  80 files  d3ab1c0d065683b601a8419f1e82271d2d63edf6ecd175e45aee0abab35db3c2
+full     run 5:  80 files  d3ab1c0d065683b601a8419f1e82271d2d63edf6ecd175e45aee0abab35db3c2
+focused  run 1:  80 files  d3ab1c0d065683b601a8419f1e82271d2d63edf6ecd175e45aee0abab35db3c2
+focused  run 2:  80 files  d3ab1c0d065683b601a8419f1e82271d2d63edf6ecd175e45aee0abab35db3c2
+focused  run 3:  80 files  d3ab1c0d065683b601a8419f1e82271d2d63edf6ecd175e45aee0abab35db3c2
+focused  run 4:  80 files  d3ab1c0d065683b601a8419f1e82271d2d63edf6ecd175e45aee0abab35db3c2
+focused  run 5:  80 files  d3ab1c0d065683b601a8419f1e82271d2d63edf6ecd175e45aee0abab35db3c2
+
+identical output: yes
+files per run  : 80
+
+staged files:
+  4336dbe7f11aefee  dev/luisamartins/focus/feature-100-api-js/0.1.0/feature-100-api-js-0.1.0-sources.jar
+  468a364618aad3f6  dev/luisamartins/focus/feature-100-api-js/0.1.0/feature-100-api-js-0.1.0-sources.jar.md5
+  13ad59c4733bc0d3  dev/luisamartins/focus/feature-100-api-js/0.1.0/feature-100-api-js-0.1.0-sources.jar.sha1
+  9f990e0b65eb3ec5  dev/luisamartins/focus/feature-100-api-js/0.1.0/feature-100-api-js-0.1.0-sources.jar.sha256
+  9c80a87affe035ea  dev/luisamartins/focus/feature-100-api-js/0.1.0/feature-100-api-js-0.1.0-sources.jar.sha512
+  7d70c855c186f98d  dev/luisamartins/focus/feature-100-api-js/0.1.0/feature-100-api-js-0.1.0.klib
+  7f1f4aae882b3d97  dev/luisamartins/focus/feature-100-api-js/0.1.0/feature-100-api-js-0.1.0.klib.md5
+  eb09389ead3b9297  dev/luisamartins/focus/feature-100-api-js/0.1.0/feature-100-api-js-0.1.0.klib.sha1
+  d585404919a9585a  dev/luisamartins/focus/feature-100-api-js/0.1.0/feature-100-api-js-0.1.0.klib.sha256
+  58a1b8cc9c6609e4  dev/luisamartins/focus/feature-100-api-js/0.1.0/feature-100-api-js-0.1.0.klib.sha512
+  5313b1991fe00a34  dev/luisamartins/focus/feature-100-api-js/0.1.0/feature-100-api-js-0.1.0.module
+  b0eb136d2efc7cd3  dev/luisamartins/focus/feature-100-api-js/0.1.0/feature-100-api-js-0.1.0.module.md5
+  173206d4f758e5fe  dev/luisamartins/focus/feature-100-api-js/0.1.0/feature-100-api-js-0.1.0.module.sha1
+  669118743f0565fb  dev/luisamartins/focus/feature-100-api-js/0.1.0/feature-100-api-js-0.1.0.module.sha256
+  34f14a355b40cdcf  dev/luisamartins/focus/feature-100-api-js/0.1.0/feature-100-api-js-0.1.0.module.sha512
+  30e411a9f693a487  dev/luisamartins/focus/feature-100-api-js/0.1.0/feature-100-api-js-0.1.0.pom
+  09cce3fbb10a373d  dev/luisamartins/focus/feature-100-api-js/0.1.0/feature-100-api-js-0.1.0.pom.md5
+  4ca9c2fcb06ec977  dev/luisamartins/focus/feature-100-api-js/0.1.0/feature-100-api-js-0.1.0.pom.sha1
+  b537ed6a88197c9c  dev/luisamartins/focus/feature-100-api-js/0.1.0/feature-100-api-js-0.1.0.pom.sha256
+  c59d8dc62c0b3cd8  dev/luisamartins/focus/feature-100-api-js/0.1.0/feature-100-api-js-0.1.0.pom.sha512
+  skipped-volatile  dev/luisamartins/focus/feature-100-api-js/maven-metadata.xml
+  skipped-volatile  dev/luisamartins/focus/feature-100-api-js/maven-metadata.xml.md5
+  skipped-volatile  dev/luisamartins/focus/feature-100-api-js/maven-metadata.xml.sha1
+  skipped-volatile  dev/luisamartins/focus/feature-100-api-js/maven-metadata.xml.sha256
+  skipped-volatile  dev/luisamartins/focus/feature-100-api-js/maven-metadata.xml.sha512
+  c399ce59a564ed7f  dev/luisamartins/focus/feature-100-api-jvm/0.1.0/feature-100-api-jvm-0.1.0-sources.jar
+  304d99f2fe972a10  dev/luisamartins/focus/feature-100-api-jvm/0.1.0/feature-100-api-jvm-0.1.0-sources.jar.md5
+  256161a67c0feca0  dev/luisamartins/focus/feature-100-api-jvm/0.1.0/feature-100-api-jvm-0.1.0-sources.jar.sha1
+  4bb2432a970be6a7  dev/luisamartins/focus/feature-100-api-jvm/0.1.0/feature-100-api-jvm-0.1.0-sources.jar.sha256
+  95552bbf3132e53d  dev/luisamartins/focus/feature-100-api-jvm/0.1.0/feature-100-api-jvm-0.1.0-sources.jar.sha512
+  86b3a4e12bc9a9c5  dev/luisamartins/focus/feature-100-api-jvm/0.1.0/feature-100-api-jvm-0.1.0.jar
+  93a7162262773aab  dev/luisamartins/focus/feature-100-api-jvm/0.1.0/feature-100-api-jvm-0.1.0.jar.md5
+  4860fbbc884747cf  dev/luisamartins/focus/feature-100-api-jvm/0.1.0/feature-100-api-jvm-0.1.0.jar.sha1
+  32063ead8e81f92b  dev/luisamartins/focus/feature-100-api-jvm/0.1.0/feature-100-api-jvm-0.1.0.jar.sha256
+  aedca390492749a8  dev/luisamartins/focus/feature-100-api-jvm/0.1.0/feature-100-api-jvm-0.1.0.jar.sha512
+  dd5a0b3fb557b0c7  dev/luisamartins/focus/feature-100-api-jvm/0.1.0/feature-100-api-jvm-0.1.0.module
+  663a44787fb55e73  dev/luisamartins/focus/feature-100-api-jvm/0.1.0/feature-100-api-jvm-0.1.0.module.md5
+  747cc122576dbea0  dev/luisamartins/focus/feature-100-api-jvm/0.1.0/feature-100-api-jvm-0.1.0.module.sha1
+  d1bb1b4aad91efa9  dev/luisamartins/focus/feature-100-api-jvm/0.1.0/feature-100-api-jvm-0.1.0.module.sha256
+  3ec264e6e8f742b7  dev/luisamartins/focus/feature-100-api-jvm/0.1.0/feature-100-api-jvm-0.1.0.module.sha512
+  78c02ace4d93b9bc  dev/luisamartins/focus/feature-100-api-jvm/0.1.0/feature-100-api-jvm-0.1.0.pom
+  4ca17b5efe5977fc  dev/luisamartins/focus/feature-100-api-jvm/0.1.0/feature-100-api-jvm-0.1.0.pom.md5
+  24afff504cc3b656  dev/luisamartins/focus/feature-100-api-jvm/0.1.0/feature-100-api-jvm-0.1.0.pom.sha1
+  d38bc8d09ed69a95  dev/luisamartins/focus/feature-100-api-jvm/0.1.0/feature-100-api-jvm-0.1.0.pom.sha256
+  cf4ab619cd8da3f0  dev/luisamartins/focus/feature-100-api-jvm/0.1.0/feature-100-api-jvm-0.1.0.pom.sha512
+  skipped-volatile  dev/luisamartins/focus/feature-100-api-jvm/maven-metadata.xml
+  skipped-volatile  dev/luisamartins/focus/feature-100-api-jvm/maven-metadata.xml.md5
+  skipped-volatile  dev/luisamartins/focus/feature-100-api-jvm/maven-metadata.xml.sha1
+  skipped-volatile  dev/luisamartins/focus/feature-100-api-jvm/maven-metadata.xml.sha256
+  skipped-volatile  dev/luisamartins/focus/feature-100-api-jvm/maven-metadata.xml.sha512
+  56292c0f65568220  dev/luisamartins/focus/feature-100-api/0.1.0/feature-100-api-0.1.0-kotlin-tooling-metadata.json
+  2af1da865e3f370c  dev/luisamartins/focus/feature-100-api/0.1.0/feature-100-api-0.1.0-kotlin-tooling-metadata.json.md5
+  8ce4f251b508b9e5  dev/luisamartins/focus/feature-100-api/0.1.0/feature-100-api-0.1.0-kotlin-tooling-metadata.json.sha1
+  ba04ce400807d8c2  dev/luisamartins/focus/feature-100-api/0.1.0/feature-100-api-0.1.0-kotlin-tooling-metadata.json.sha256
+  fdefeaaea389ddc4  dev/luisamartins/focus/feature-100-api/0.1.0/feature-100-api-0.1.0-kotlin-tooling-metadata.json.sha512
+  258268f991ecf98c  dev/luisamartins/focus/feature-100-api/0.1.0/feature-100-api-0.1.0-sources.jar
+  ad24f15aaa5a6ad1  dev/luisamartins/focus/feature-100-api/0.1.0/feature-100-api-0.1.0-sources.jar.md5
+  292e2523b56a6f11  dev/luisamartins/focus/feature-100-api/0.1.0/feature-100-api-0.1.0-sources.jar.sha1
+  16f1bc40475df8ab  dev/luisamartins/focus/feature-100-api/0.1.0/feature-100-api-0.1.0-sources.jar.sha256
+  0d5e678f50e9b02e  dev/luisamartins/focus/feature-100-api/0.1.0/feature-100-api-0.1.0-sources.jar.sha512
+  099a5c6e6e5bf0ab  dev/luisamartins/focus/feature-100-api/0.1.0/feature-100-api-0.1.0.jar
+  3b9419bfd640d256  dev/luisamartins/focus/feature-100-api/0.1.0/feature-100-api-0.1.0.jar.md5
+  bf5a3047af3ce9b9  dev/luisamartins/focus/feature-100-api/0.1.0/feature-100-api-0.1.0.jar.sha1
+  8b73794a93259249  dev/luisamartins/focus/feature-100-api/0.1.0/feature-100-api-0.1.0.jar.sha256
+  03b4fe83bc0b033e  dev/luisamartins/focus/feature-100-api/0.1.0/feature-100-api-0.1.0.jar.sha512
+  0bb4149262c63831  dev/luisamartins/focus/feature-100-api/0.1.0/feature-100-api-0.1.0.module
+  88d4f825a0992c7f  dev/luisamartins/focus/feature-100-api/0.1.0/feature-100-api-0.1.0.module.md5
+  fe7d3ba1ef5b93f7  dev/luisamartins/focus/feature-100-api/0.1.0/feature-100-api-0.1.0.module.sha1
+  81153cf36aeba53b  dev/luisamartins/focus/feature-100-api/0.1.0/feature-100-api-0.1.0.module.sha256
+  730cc56e54506ef8  dev/luisamartins/focus/feature-100-api/0.1.0/feature-100-api-0.1.0.module.sha512
+  6803fdf0d39f7be2  dev/luisamartins/focus/feature-100-api/0.1.0/feature-100-api-0.1.0.pom
+  e0a921c6445a5c6d  dev/luisamartins/focus/feature-100-api/0.1.0/feature-100-api-0.1.0.pom.md5
+  20992b7957d46616  dev/luisamartins/focus/feature-100-api/0.1.0/feature-100-api-0.1.0.pom.sha1
+  b75eb4f23a834d6b  dev/luisamartins/focus/feature-100-api/0.1.0/feature-100-api-0.1.0.pom.sha256
+  e5351a07919be05a  dev/luisamartins/focus/feature-100-api/0.1.0/feature-100-api-0.1.0.pom.sha512
+  skipped-volatile  dev/luisamartins/focus/feature-100-api/maven-metadata.xml
+  skipped-volatile  dev/luisamartins/focus/feature-100-api/maven-metadata.xml.md5
+  skipped-volatile  dev/luisamartins/focus/feature-100-api/maven-metadata.xml.sha1
+  skipped-volatile  dev/luisamartins/focus/feature-100-api/maven-metadata.xml.sha256
+  skipped-volatile  dev/luisamartins/focus/feature-100-api/maven-metadata.xml.sha512

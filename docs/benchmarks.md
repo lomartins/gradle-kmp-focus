@@ -30,6 +30,24 @@ In `cold`, the build directories cleared before each run are the same fixed set 
 assembly are not mixed into these timings; Android install timing is reported separately in
 `docs/android.md` or explicitly marked as not timed.
 
+## The publish scenario, and why it is a fair comparison
+
+`scripts/publish_check.sh` proves the publishing *contract* and deliberately reports no timing. The
+`publish` benchmark scenario is the separate, paired measurement:
+
+* both variants run **the same single task**, `:feature-100-api:publishAllPublicationsToLocalStagingRepository`;
+* every run publishes into **its own empty file repository** (`-Pfocus.stagingDir=...`), so no run is
+  up to date because of an earlier one and neither variant can benefit from leftover state;
+* `--offline`, so nothing is fetched from the network;
+* after each run the staged repository is fingerprinted: sha256 over `(relative path, file sha256)`
+  for every file, excluding `maven-metadata*.xml`, which embeds a wall-clock timestamp.
+
+All ten runs of the last measurement produced the same digest over the same 80 files, and both
+variants executed 13 tasks, which is what makes the wall-clock difference attributable to project
+configuration rather than to different work. The evidence is
+`benchmarks/results/publish-output-parity.txt`; if the digests ever diverge the harness prints that
+the timing is not comparable.
+
 ## Results
 
 <!-- BENCHMARK_RESULTS -->
@@ -66,6 +84,17 @@ closure outputs deleted first, so both variants compile and test exactly the sam
 | focused | 6 | 5 | **2.74 s** | 2.56 s | 2.77 s | 28 ms |
 
 Median difference: 6.74 s less wall clock (9.47 s -> 2.74 s).
+
+### Maven publish (`publishAllPublicationsToLocalStagingRepository`)
+
+the same module published to a fresh local file repository per run; both variants execute 13 tasks and write a byte-identical 80-file repository, verified by digest
+
+| variant | projects configured | n | median | min | max | MAD |
+| --- | --- | --- | --- | --- | --- | --- |
+| full | 515 | 5 | **6.91 s** | 6.58 s | 8.09 s | 249 ms |
+| focused | 6 | 5 | **860 ms** | 825 ms | 904 ms | 29 ms |
+
+Median difference: 6.05 s less wall clock (6.91 s -> 860 ms).
 
 <!-- /BENCHMARK_RESULTS -->
 

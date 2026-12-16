@@ -23,6 +23,7 @@ share. The focused one simply never includes the rest.
 | Configuration only (`focusReport`) | 6.87 s | 743 ms | 515 -> 6 |
 | Up-to-date build (`jvmTest`, `jsNodeTest`) | 9.04 s | 1.17 s | 515 -> 6 |
 | Cold compile (`jvmTest`, `jsNodeTest`) | 9.47 s | 2.74 s | 515 -> 6 |
+| Maven publish (`publishAllPublicationsToLocalStagingRepository`) | 6.91 s | 860 ms | 515 -> 6 |
 
 Median of 5 runs each, alternating full/focused pairs with the order reversed inside every pair, on one machine, build cache and configuration cache off. Raw per-run data: `benchmarks/results/runs.csv`. Full protocol and caveats: `docs/benchmarks.md`.
 
@@ -216,16 +217,13 @@ script in `scripts/`; nothing in the second list is claimed anywhere in these do
 - [x] Real multiplatform code with JVM and Kotlin/JS (Node) tests
 - [x] Android `actual` implementations verified running on a device, APK built from the focused closure
 - [x] Publishing **correctness** to a local file repository: leaf-only repo fails an independent consumer, staged closure passes
-- [x] Benchmarks with n=5 alternating reversed pairs: configuration, up-to-date, cold compile
+- [x] Publishing **timing**, paired and output-verified: both variants execute 13 tasks and write a byte-identical 80-file repository
+- [x] Benchmarks with n=5 alternating reversed pairs: configuration, up-to-date, cold compile, publish
 - [x] IDE sync measured as a Tooling API model fetch, explicitly labelled a proxy
 - [x] Version matrix over Gradle 8.14.9 / 9.6.0 / 9.8.1 / 9.9.4 and two KGP versions, per-arm pass/fail
 
 **Open**
 
-- [ ] **Paired Maven publish timing.** `scripts/publish_check.sh` establishes correctness only and
-      carries no timing. A same-output full-versus-focused publish measurement (offline, a fresh
-      file repository per run, same target, n>=5 alternating) is not published yet, so no claim is
-      made about publish wall clock.
 - [ ] **End-to-end Android Studio sync.** The IDE numbers here are a Tooling API model fetch. A real
       Studio sync, including indexing, has not been measured, and the proxy must not be read as one.
 - [ ] **Configuration cache and Isolated Projects.** Both are switched off for the measurements. How

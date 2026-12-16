@@ -1,0 +1,108 @@
+Starting a Gradle Daemon, 9 stopped Daemons could not be reused, use --status for details
+> Task :build-logic:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :build-logic:compileKotlin UP-TO-DATE
+> Task :build-logic:compileJava NO-SOURCE
+> Task :build-logic:pluginDescriptors UP-TO-DATE
+> Task :build-logic:processResources UP-TO-DATE
+> Task :build-logic:classes UP-TO-DATE
+> Task :build-logic:jar UP-TO-DATE
+focus: mode=full source=default selectors=<none> requested=515 included=515 graph=515
+
+> Configure project :feature-000-test
+WARNING: The 'commonTest' source directory exists, but android host tests are not enabled. To enable android host tests, add `withHostTest {}` to your android target configuration in the Gradle build file.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Configure project :feature-001-test
+WARNING: The 'commonTest' source directory exists, but android host tests are not enabled. To enable android host tests, add `withHostTest {}` to your android target configuration in the Gradle build file.
+Add android.sync.suppressAgpWarnings=GENERIC to the gradle.properties file to suppress this warning.
+
+> Task :feature-100-api:kmpPartiallyResolvedDependenciesChecker
+> Task :platform:kmpPartiallyResolvedDependenciesChecker
+> Task :kotlinKotlinNpmCachesSetup
+> Task :platform-core:kmpPartiallyResolvedDependenciesChecker
+> Task :feature-100-api:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :platform:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :platform-core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :feature-100-api:jsProcessResources NO-SOURCE
+> Task :platform:exportTargetPublicationCoordinatesForJsApiElements
+> Task :platform:exportTargetPublicationCoordinatesForJsRuntimeElements
+> Task :platform:jvmProcessResources NO-SOURCE
+> Task :platform:processJvmMainResources SKIPPED
+> Task :platform:exportTargetPublicationCoordinatesForJvmApiElements
+> Task :platform:exportTargetPublicationCoordinatesForJvmRuntimeElements
+> Task :platform:metadataCommonMainProcessResources NO-SOURCE
+> Task :platform:exportRootPublicationCoordinatesForMetadataApiElements
+> Task :feature-100-api:jsSourcesJar
+> Task :feature-100-api:jvmProcessResources NO-SOURCE
+> Task :feature-100-api:processJvmMainResources SKIPPED
+> Task :feature-100-api:jvmSourcesJar
+> Task :feature-100-api:metadataCommonMainProcessResources NO-SOURCE
+> Task :feature-100-api:buildKotlinToolingMetadata
+> Task :feature-100-api:sourcesJar
+> Task :feature-100-api:generatePomFileForKotlinMultiplatformPublication
+> Task :platform-core:jsPackageJson UP-TO-DATE
+> Task :platform:jsPackageJson UP-TO-DATE
+> Task :platform-core:exportTargetPublicationCoordinatesForJsApiElements
+> Task :feature-100-api:jsPackageJson UP-TO-DATE
+> Task :platform-core:exportTargetPublicationCoordinatesForJsRuntimeElements
+> Task :feature-100-api:jsPublicPackageJson
+> Task :platform-core:jvmProcessResources NO-SOURCE
+> Task :platform-core:processJvmMainResources SKIPPED
+> Task :platform-core:exportTargetPublicationCoordinatesForJvmApiElements
+> Task :platform-core:exportTargetPublicationCoordinatesForJvmRuntimeElements
+> Task :platform-core:transformCommonMainDependenciesMetadata
+> Task :feature-100-api:generatePomFileForJsPublication
+> Task :feature-100-api:generatePomFileForJvmPublication
+> Task :platform-core:generateProjectStructureMetadata
+> Task :platform-core:metadataCommonMainProcessResources NO-SOURCE
+> Task :platform-core:exportRootPublicationCoordinatesForMetadataApiElements
+> Task :platform:generateProjectStructureMetadata
+> Task :feature-100-api:generateProjectStructureMetadata
+> Task :platform-core:compileCommonMainKotlinMetadata
+> Task :platform-core:metadataCommonMainClasses
+> Task :platform-core:allMetadataJar
+> Task :platform-core:exportCommonSourceSetsMetadataLocationsForMetadataApiElements
+> Task :platform:transformCommonMainDependenciesMetadata
+> Task :platform:compileCommonMainKotlinMetadata
+> Task :platform:metadataCommonMainClasses
+> Task :platform:allMetadataJar
+> Task :platform:exportCommonSourceSetsMetadataLocationsForMetadataApiElements
+> Task :feature-100-api:transformCommonMainDependenciesMetadata
+> Task :feature-100-api:compileCommonMainKotlinMetadata
+> Task :feature-100-api:metadataCommonMainClasses
+> Task :feature-100-api:allMetadataJar
+> Task :feature-100-api:generateMetadataFileForKotlinMultiplatformPublication
+> Task :feature-100-api:publishKotlinMultiplatformPublicationToLocalStagingRepository
+> Task :platform-core:compileKotlinJs
+> Task :platform-core:compileKotlinJvm
+> Task :platform-core:compileJvmMainJava NO-SOURCE
+> Task :platform-core:jvmMainClasses
+> Task :platform-core:jvmJar
+> Task :platform:compileKotlinJs
+> Task :feature-100-api:compileKotlinJs
+> Task :feature-100-api:jsMainClasses
+> Task :feature-100-api:jsJar
+> Task :feature-100-api:generateMetadataFileForJsPublication
+> Task :feature-100-api:publishJsPublicationToLocalStagingRepository
+> Task :platform:compileKotlinJvm
+> Task :platform:compileJvmMainJava NO-SOURCE
+> Task :platform:jvmMainClasses
+> Task :platform:jvmJar
+> Task :feature-100-api:compileKotlinJvm
+> Task :feature-100-api:compileJvmMainJava NO-SOURCE
+> Task :feature-100-api:jvmMainClasses
+> Task :feature-100-api:jvmJar
+> Task :feature-100-api:generateMetadataFileForJvmPublication
+> Task :feature-100-api:publishJvmPublicationToLocalStagingRepository
+> Task :feature-100-api:publishAllPublicationsToLocalStagingRepository
+
+[Incubating] Problems report is available at: file:///home/lomartins/projects/gradle-kmp-focus/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.8.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 23s
+59 actionable tasks: 52 executed, 7 up-to-date
