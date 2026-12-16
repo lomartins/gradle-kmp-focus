@@ -36,6 +36,14 @@ Median of 5 runs each, alternating full/focused pairs with the order reversed in
 
 <!-- /BENCHMARK_SUMMARY -->
 
+> **How does this compare to [Dropbox Focus](https://github.com/dropbox/focus)?** A separate paired
+> A/B against the published `com.dropbox.focus:focus:0.7.0` is in
+> [**`docs/dropbox-focus-comparison.md`**](docs/dropbox-focus-comparison.md): no meaningful
+> repeat-build difference on that fixture, a 9122 ms generation step every time the focus set
+> changes, and Focus 0.7.0 unable to generate a selection on Gradle 9. Different graph (514
+> projects) and different Gradle (8.14.9) from the table above, so the two sets of numbers are not
+> comparable.
+
 ## What it actually is
 
 * `build-logic/` - a `Plugin<Settings>` that includes only the requested projects and their

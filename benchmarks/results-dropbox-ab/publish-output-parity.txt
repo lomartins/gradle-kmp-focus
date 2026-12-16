@@ -1,0 +1,15 @@
+# sha256 over (relative path, file sha256) of the staged repository;
+# maven-metadata*.xml excluded (embeds a timestamp).
+
+dropbox  run 1:  80 files  a598be6613d6b8cf40b1b859d88ed6fb39b4103354f598c796de79daddc1a2db
+dropbox  run 2:  80 files  a598be6613d6b8cf40b1b859d88ed6fb39b4103354f598c796de79daddc1a2db
+dropbox  run 3:  80 files  a598be6613d6b8cf40b1b859d88ed6fb39b4103354f598c796de79daddc1a2db
+dropbox  run 4:  80 files  a598be6613d6b8cf40b1b859d88ed6fb39b4103354f598c796de79daddc1a2db
+dropbox  run 5:  80 files  a598be6613d6b8cf40b1b859d88ed6fb39b4103354f598c796de79daddc1a2db
+native   run 1:  80 files  a4cc7cf799e7dc45cdfdc3398403f7f3a4ee7caa32ca4ecb1aeeefc4855e6c30
+native   run 2:  80 files  a4cc7cf799e7dc45cdfdc3398403f7f3a4ee7caa32ca4ecb1aeeefc4855e6c30
+native   run 3:  80 files  a4cc7cf799e7dc45cdfdc3398403f7f3a4ee7caa32ca4ecb1aeeefc4855e6c30
+native   run 4:  80 files  a4cc7cf799e7dc45cdfdc3398403f7f3a4ee7caa32ca4ecb1aeeefc4855e6c30
+native   run 5:  80 files  a4cc7cf799e7dc45cdfdc3398403f7f3a4ee7caa32ca4ecb1aeeefc4855e6c30
+
+identical output across both arms and every run: NO

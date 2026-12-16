@@ -1,0 +1,40 @@
+{
+  "dropbox": {
+    "included_paths": [
+      ":feature-100-api",
+      ":feature-100-impl",
+      ":feature-100-test",
+      ":platform",
+      ":platform-core"
+    ],
+    "included_projects_reported": 6,
+    "module_to_dir_map": [
+      ":feature-100-api",
+      ":feature-100-impl",
+      ":feature-100-test",
+      ":platform",
+      ":platform-core"
+    ]
+  },
+  "dropbox_generated_set_matches": true,
+  "expected_closure": [
+    ":feature-100-api",
+    ":feature-100-impl",
+    ":feature-100-test",
+    ":platform",
+    ":platform-core"
+  ],
+  "matches_graph_closure": true,
+  "native": {
+    "included_paths": [
+      ":feature-100-api",
+      ":feature-100-impl",
+      ":feature-100-test",
+      ":platform",
+      ":platform-core"
+    ],
+    "included_projects_reported": 6,
+    "module_to_dir_map": null
+  },
+  "same_selection": true
+}

@@ -1,0 +1,23 @@
+# Per-file comparison of the two arms' staged Maven repositories
+# left  = <fixture-dropbox>/build/staging-ab/dropbox-5
+# right = <fixture-native>/build/staging-ab/native-5
+# paths normalised for the classification below: ['<fixture-dropbox>', '<fixture-native>'] -> <FIXTURE_ROOT>
+
+same file names: True (80 files each)
+byte identical            : 55
+volatile (maven-metadata) : 15
+differ only by embedded absolute source path (or derived from one): 10
+unexplained               : 0
+
+  path-derived : dev/luisamartins/focus/feature-100-api-js/0.1.0/feature-100-api-js-0.1.0.klib default/ir/strings.knt: same strings after path normalisation, only the length prefixes/offsets shift (IR string table; embeds absolute source file paths); default/manifest: only serializedIrFileFingerprints, serializedKlibFingerprint differ (serializedIrFileFingerprints / serializedKlibFingerprint hash the IR, which contains those paths)
+  path-derived : dev/luisamartins/focus/feature-100-api-js/0.1.0/feature-100-api-js-0.1.0.klib.md5 checksum of a file explained above
+  path-derived : dev/luisamartins/focus/feature-100-api-js/0.1.0/feature-100-api-js-0.1.0.klib.sha1 checksum of a file explained above
+  path-derived : dev/luisamartins/focus/feature-100-api-js/0.1.0/feature-100-api-js-0.1.0.klib.sha256 checksum of a file explained above
+  path-derived : dev/luisamartins/focus/feature-100-api-js/0.1.0/feature-100-api-js-0.1.0.klib.sha512 checksum of a file explained above
+  path-derived : dev/luisamartins/focus/feature-100-api-js/0.1.0/feature-100-api-js-0.1.0.module Gradle Module Metadata: identical apart from the recorded size/checksums of the klib explained above
+  path-derived : dev/luisamartins/focus/feature-100-api-js/0.1.0/feature-100-api-js-0.1.0.module.md5 checksum of a file explained above
+  path-derived : dev/luisamartins/focus/feature-100-api-js/0.1.0/feature-100-api-js-0.1.0.module.sha1 checksum of a file explained above
+  path-derived : dev/luisamartins/focus/feature-100-api-js/0.1.0/feature-100-api-js-0.1.0.module.sha256 checksum of a file explained above
+  path-derived : dev/luisamartins/focus/feature-100-api-js/0.1.0/feature-100-api-js-0.1.0.module.sha512 checksum of a file explained above
+
+verdict: the two arms published the same repository; the only differences are the absolute source paths Kotlin embeds in the JS klib IR string table and the checksums/metadata derived from that klib

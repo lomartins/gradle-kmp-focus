@@ -1,0 +1,14 @@
+# sha256 over the JUnit XML of :feature-100-test, timestamps normalised
+
+dropbox  run 1: 2 xml files  d4730c9660e686674c45f7d8cfded76173885f7ed7ef031d3336eaede2700706
+dropbox  run 2: 2 xml files  d4730c9660e686674c45f7d8cfded76173885f7ed7ef031d3336eaede2700706
+dropbox  run 3: 2 xml files  d4730c9660e686674c45f7d8cfded76173885f7ed7ef031d3336eaede2700706
+dropbox  run 4: 2 xml files  d4730c9660e686674c45f7d8cfded76173885f7ed7ef031d3336eaede2700706
+dropbox  run 5: 2 xml files  d4730c9660e686674c45f7d8cfded76173885f7ed7ef031d3336eaede2700706
+native   run 1: 2 xml files  d4730c9660e686674c45f7d8cfded76173885f7ed7ef031d3336eaede2700706
+native   run 2: 2 xml files  d4730c9660e686674c45f7d8cfded76173885f7ed7ef031d3336eaede2700706
+native   run 3: 2 xml files  d4730c9660e686674c45f7d8cfded76173885f7ed7ef031d3336eaede2700706
+native   run 4: 2 xml files  d4730c9660e686674c45f7d8cfded76173885f7ed7ef031d3336eaede2700706
+native   run 5: 2 xml files  d4730c9660e686674c45f7d8cfded76173885f7ed7ef031d3336eaede2700706
+
+identical test results across both arms and every run: yes

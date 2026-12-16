@@ -1,0 +1,4 @@
+arm,gradle,command,exit_code,status,detail
+dropbox,9.8.1,":feature-100-test:focus",1,fail,"> 'org.gradle.api.Project org.gradle.api.artifacts.ProjectDependency.getDependencyProject()';;"
+dropbox,9.8.1,":feature-100-test:jvmTest",0,pass,"BUILD SUCCESSFUL in 5s"
+native,9.8.1,"-Pfocus=:feature-100-test :feature-100-test:jvmTest",0,pass,"focus: mode=focused source=-Pfocus selectors=:feature-100-test requested=1 included=5 graph=514"

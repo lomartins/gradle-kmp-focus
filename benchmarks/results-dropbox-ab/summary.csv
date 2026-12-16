@@ -1,0 +1,17 @@
+scenario,segment,arm,tasks_executed,tasks_up_to_date,n,median_ms,min_ms,max_ms,range_ms,mad_ms
+select,generate,dropbox,2,5,5,9122,7920,9751,1831,629
+select,generate,native,0,0,5,0,0,0,0,0
+select,first-invocation,dropbox,6,62,5,778,727,874,147,25
+select,first-invocation,native,6,62,5,861,795,875,80,14
+select,end-to-end,dropbox,8,67,5,9849,8698,10625,1927,776
+select,end-to-end,native,6,62,5,861,795,875,80,14
+dryrun,single,dropbox,0,5,5,714,710,744,34,4
+dryrun,single,native,0,5,5,723,703,733,30,7
+noop,single,dropbox,6,62,5,758,732,811,79,16
+noop,single,native,6,62,5,752,736,776,40,1
+cold,single,dropbox,45,23,5,2911,2718,3145,427,181
+cold,single,native,45,23,5,2938,2679,3110,431,172
+publish,single,dropbox,14,54,5,756,717,972,255,39
+publish,single,native,14,54,5,868,746,8045,7299,122
+full,single,dropbox,6,2098,5,9035,8352,10098,1746,655
+full,single,native,6,2098,5,9190,8492,9930,1438,263

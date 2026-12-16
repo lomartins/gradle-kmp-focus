@@ -38,6 +38,14 @@ Os números acima são injetados automaticamente no [README em inglês](README.m
 `tools/render_results.py` a partir dos CSVs de resultado; esta tradução reproduz os mesmos valores.
 Em caso de divergência, o README em inglês e os CSVs são a referência.
 
+> **Como isto se compara ao [Dropbox Focus](https://github.com/dropbox/focus)?** Um A/B pareado
+> separado contra o `com.dropbox.focus:focus:0.7.0` publicado está em
+> [**`docs/dropbox-focus-comparison.pt-BR.md`**](docs/dropbox-focus-comparison.pt-BR.md): nenhuma
+> diferença relevante em builds repetidos naquela fixture, uma etapa de geração de 9122 ms a cada
+> vez que o conjunto de focus muda, e o Focus 0.7.0 incapaz de gerar uma seleção no Gradle 9. Grafo
+> diferente (514 projetos) e Gradle diferente (8.14.9) em relação à tabela acima, então os dois
+> conjuntos de números não são comparáveis.
+
 ## O que isto é, de fato
 
 * `build-logic/` - um `Plugin<Settings>` que inclui apenas os projetos solicitados e o fecho

@@ -1,0 +1,17 @@
+# Did both arms run the same tasks? Sorted `> Task ...` lines of run 1 of each
+# scenario, recomputed from the retained logs by scripts/task_parity.py.
+
+select   dropbox=95 tasks  native=95 tasks  identical=yes
+           logs: select-dropbox-1-build.log | select-native-1-build.log
+dryrun   dropbox=7 tasks  native=7 tasks  identical=yes
+           logs: dryrun-dropbox-1.log | dryrun-native-1.log
+noop     dropbox=95 tasks  native=95 tasks  identical=yes
+           logs: noop-dropbox-1.log | noop-native-1.log
+cold     dropbox=95 tasks  native=95 tasks  identical=yes
+           logs: cold-dropbox-1.log | cold-native-1.log
+publish  dropbox=86 tasks  native=86 tasks  identical=yes
+           logs: publish-dropbox-1.log | publish-native-1.log
+full     dropbox=2131 tasks  native=2131 tasks  identical=yes
+           logs: full-dropbox-1.log | full-native-1.log
+
+all scenarios identical: yes

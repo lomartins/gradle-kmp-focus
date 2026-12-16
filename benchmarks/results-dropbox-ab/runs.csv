@@ -1,0 +1,81 @@
+scenario,segment,arm,run,order,command,status,exit_code,wall_ms,gradle_reported,included_projects,tasks_executed,tasks_up_to_date,tasks_no_source,tasks_skipped,reset,log
+select,generate,dropbox,1,0,gradle-8.14.9 -p <fixture-dropbox> --console=plain :feature-100-test:focus --offline,SUCCESSFUL,0,9751,9s,-1,2,5,1,1,.focus;features/feature-100/test/build/focus.settings.gradle;features/feature-100/test/build/moduleToDirMap.csv,select-dropbox-1-gen.log
+select,first-invocation,dropbox,1,0,gradle-8.14.9 -p <fixture-dropbox> --console=plain :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,874,807ms,-1,6,62,15,12,,select-dropbox-1-build.log
+select,end-to-end,dropbox,1,0,(sum of segments),SUCCESSFUL,0,10625,,-1,8,67,16,13,,
+select,generate,native,1,1,(no generation step: selection is -Pfocus),NOT-APPLICABLE,0,0,,-1,0,0,0,0,,
+select,first-invocation,native,1,1,gradle-8.14.9 -p <fixture-native> --console=plain -Pfocus=:feature-100-test :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,873,799ms,-1,6,62,15,12,,select-native-1-build.log
+select,end-to-end,native,1,1,(sum of segments),SUCCESSFUL,0,873,,-1,6,62,15,12,,
+select,generate,native,2,0,(no generation step: selection is -Pfocus),NOT-APPLICABLE,0,0,,-1,0,0,0,0,,
+select,first-invocation,native,2,0,gradle-8.14.9 -p <fixture-native> --console=plain -Pfocus=:feature-100-test :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,861,803ms,-1,6,62,15,12,,select-native-2-build.log
+select,end-to-end,native,2,0,(sum of segments),SUCCESSFUL,0,861,,-1,6,62,15,12,,
+select,generate,dropbox,2,1,gradle-8.14.9 -p <fixture-dropbox> --console=plain :feature-100-test:focus --offline,SUCCESSFUL,0,9391,9s,-1,2,5,1,1,.focus;features/feature-100/test/build/focus.settings.gradle;features/feature-100/test/build/moduleToDirMap.csv,select-dropbox-2-gen.log
+select,first-invocation,dropbox,2,1,gradle-8.14.9 -p <fixture-dropbox> --console=plain :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,753,690ms,-1,6,62,15,12,,select-dropbox-2-build.log
+select,end-to-end,dropbox,2,1,(sum of segments),SUCCESSFUL,0,10144,,-1,8,67,16,13,,
+select,generate,dropbox,3,0,gradle-8.14.9 -p <fixture-dropbox> --console=plain :feature-100-test:focus --offline,SUCCESSFUL,0,8126,8s,-1,2,5,1,1,.focus;features/feature-100/test/build/focus.settings.gradle;features/feature-100/test/build/moduleToDirMap.csv,select-dropbox-3-gen.log
+select,first-invocation,dropbox,3,0,gradle-8.14.9 -p <fixture-dropbox> --console=plain :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,783,719ms,-1,6,62,15,12,,select-dropbox-3-build.log
+select,end-to-end,dropbox,3,0,(sum of segments),SUCCESSFUL,0,8909,,-1,8,67,16,13,,
+select,generate,native,3,1,(no generation step: selection is -Pfocus),NOT-APPLICABLE,0,0,,-1,0,0,0,0,,
+select,first-invocation,native,3,1,gradle-8.14.9 -p <fixture-native> --console=plain -Pfocus=:feature-100-test :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,795,725ms,-1,6,62,15,12,,select-native-3-build.log
+select,end-to-end,native,3,1,(sum of segments),SUCCESSFUL,0,795,,-1,6,62,15,12,,
+select,generate,native,4,0,(no generation step: selection is -Pfocus),NOT-APPLICABLE,0,0,,-1,0,0,0,0,,
+select,first-invocation,native,4,0,gradle-8.14.9 -p <fixture-native> --console=plain -Pfocus=:feature-100-test :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,822,769ms,-1,6,62,15,12,,select-native-4-build.log
+select,end-to-end,native,4,0,(sum of segments),SUCCESSFUL,0,822,,-1,6,62,15,12,,
+select,generate,dropbox,4,1,gradle-8.14.9 -p <fixture-dropbox> --console=plain :feature-100-test:focus --offline,SUCCESSFUL,0,9122,9s,-1,2,5,1,1,.focus;features/feature-100/test/build/focus.settings.gradle;features/feature-100/test/build/moduleToDirMap.csv,select-dropbox-4-gen.log
+select,first-invocation,dropbox,4,1,gradle-8.14.9 -p <fixture-dropbox> --console=plain :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,727,672ms,-1,6,62,15,12,,select-dropbox-4-build.log
+select,end-to-end,dropbox,4,1,(sum of segments),SUCCESSFUL,0,9849,,-1,8,67,16,13,,
+select,generate,dropbox,5,0,gradle-8.14.9 -p <fixture-dropbox> --console=plain :feature-100-test:focus --offline,SUCCESSFUL,0,7920,7s,-1,2,5,1,1,.focus;features/feature-100/test/build/focus.settings.gradle;features/feature-100/test/build/moduleToDirMap.csv,select-dropbox-5-gen.log
+select,first-invocation,dropbox,5,0,gradle-8.14.9 -p <fixture-dropbox> --console=plain :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,778,687ms,-1,6,62,15,12,,select-dropbox-5-build.log
+select,end-to-end,dropbox,5,0,(sum of segments),SUCCESSFUL,0,8698,,-1,8,67,16,13,,
+select,generate,native,5,1,(no generation step: selection is -Pfocus),NOT-APPLICABLE,0,0,,-1,0,0,0,0,,
+select,first-invocation,native,5,1,gradle-8.14.9 -p <fixture-native> --console=plain -Pfocus=:feature-100-test :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,875,797ms,-1,6,62,15,12,,select-native-5-build.log
+select,end-to-end,native,5,1,(sum of segments),SUCCESSFUL,0,875,,-1,6,62,15,12,,
+dryrun,single,dropbox,1,0,gradle-8.14.9 -p <fixture-dropbox> --console=plain :feature-100-test:jvmTest :feature-100-test:jsNodeTest --dry-run --offline,SUCCESSFUL,0,712,662ms,-1,0,5,1,1,,dryrun-dropbox-1.log
+dryrun,single,native,1,1,gradle-8.14.9 -p <fixture-native> --console=plain -Pfocus=:feature-100-test :feature-100-test:jvmTest :feature-100-test:jsNodeTest --dry-run --offline,SUCCESSFUL,0,723,671ms,-1,0,5,1,1,,dryrun-native-1.log
+dryrun,single,native,2,0,gradle-8.14.9 -p <fixture-native> --console=plain -Pfocus=:feature-100-test :feature-100-test:jvmTest :feature-100-test:jsNodeTest --dry-run --offline,SUCCESSFUL,0,728,670ms,-1,0,5,1,1,,dryrun-native-2.log
+dryrun,single,dropbox,2,1,gradle-8.14.9 -p <fixture-dropbox> --console=plain :feature-100-test:jvmTest :feature-100-test:jsNodeTest --dry-run --offline,SUCCESSFUL,0,714,658ms,-1,0,5,1,1,,dryrun-dropbox-2.log
+dryrun,single,dropbox,3,0,gradle-8.14.9 -p <fixture-dropbox> --console=plain :feature-100-test:jvmTest :feature-100-test:jsNodeTest --dry-run --offline,SUCCESSFUL,0,710,655ms,-1,0,5,1,1,,dryrun-dropbox-3.log
+dryrun,single,native,3,1,gradle-8.14.9 -p <fixture-native> --console=plain -Pfocus=:feature-100-test :feature-100-test:jvmTest :feature-100-test:jsNodeTest --dry-run --offline,SUCCESSFUL,0,716,664ms,-1,0,5,1,1,,dryrun-native-3.log
+dryrun,single,native,4,0,gradle-8.14.9 -p <fixture-native> --console=plain -Pfocus=:feature-100-test :feature-100-test:jvmTest :feature-100-test:jsNodeTest --dry-run --offline,SUCCESSFUL,0,703,653ms,-1,0,5,1,1,,dryrun-native-4.log
+dryrun,single,dropbox,4,1,gradle-8.14.9 -p <fixture-dropbox> --console=plain :feature-100-test:jvmTest :feature-100-test:jsNodeTest --dry-run --offline,SUCCESSFUL,0,744,682ms,-1,0,5,1,1,,dryrun-dropbox-4.log
+dryrun,single,dropbox,5,0,gradle-8.14.9 -p <fixture-dropbox> --console=plain :feature-100-test:jvmTest :feature-100-test:jsNodeTest --dry-run --offline,SUCCESSFUL,0,734,679ms,-1,0,5,1,1,,dryrun-dropbox-5.log
+dryrun,single,native,5,1,gradle-8.14.9 -p <fixture-native> --console=plain -Pfocus=:feature-100-test :feature-100-test:jvmTest :feature-100-test:jsNodeTest --dry-run --offline,SUCCESSFUL,0,733,678ms,-1,0,5,1,1,,dryrun-native-5.log
+noop,single,dropbox,1,0,gradle-8.14.9 -p <fixture-dropbox> --console=plain :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,732,683ms,-1,6,62,15,12,,noop-dropbox-1.log
+noop,single,native,1,1,gradle-8.14.9 -p <fixture-native> --console=plain -Pfocus=:feature-100-test :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,752,696ms,-1,6,62,15,12,,noop-native-1.log
+noop,single,native,2,0,gradle-8.14.9 -p <fixture-native> --console=plain -Pfocus=:feature-100-test :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,736,678ms,-1,6,62,15,12,,noop-native-2.log
+noop,single,dropbox,2,1,gradle-8.14.9 -p <fixture-dropbox> --console=plain :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,774,719ms,-1,6,62,15,12,,noop-dropbox-2.log
+noop,single,dropbox,3,0,gradle-8.14.9 -p <fixture-dropbox> --console=plain :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,742,683ms,-1,6,62,15,12,,noop-dropbox-3.log
+noop,single,native,3,1,gradle-8.14.9 -p <fixture-native> --console=plain -Pfocus=:feature-100-test :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,751,698ms,-1,6,62,15,12,,noop-native-3.log
+noop,single,native,4,0,gradle-8.14.9 -p <fixture-native> --console=plain -Pfocus=:feature-100-test :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,753,688ms,-1,6,62,15,12,,noop-native-4.log
+noop,single,dropbox,4,1,gradle-8.14.9 -p <fixture-dropbox> --console=plain :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,811,763ms,-1,6,62,15,12,,noop-dropbox-4.log
+noop,single,dropbox,5,0,gradle-8.14.9 -p <fixture-dropbox> --console=plain :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,758,701ms,-1,6,62,15,12,,noop-dropbox-5.log
+noop,single,native,5,1,gradle-8.14.9 -p <fixture-native> --console=plain -Pfocus=:feature-100-test :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,776,712ms,-1,6,62,15,12,,noop-native-5.log
+cold,single,dropbox,1,0,gradle-8.14.9 -p <fixture-dropbox> --console=plain :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,3145,3s,-1,45,23,15,12,,cold-dropbox-1.log
+cold,single,native,1,1,gradle-8.14.9 -p <fixture-native> --console=plain -Pfocus=:feature-100-test :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,3110,3s,-1,45,23,15,12,,cold-native-1.log
+cold,single,native,2,0,gradle-8.14.9 -p <fixture-native> --console=plain -Pfocus=:feature-100-test :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,2938,2s,-1,45,23,15,12,,cold-native-2.log
+cold,single,dropbox,2,1,gradle-8.14.9 -p <fixture-dropbox> --console=plain :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,3050,2s,-1,45,23,15,12,,cold-dropbox-2.log
+cold,single,dropbox,3,0,gradle-8.14.9 -p <fixture-dropbox> --console=plain :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,2718,2s,-1,45,23,15,12,,cold-dropbox-3.log
+cold,single,native,3,1,gradle-8.14.9 -p <fixture-native> --console=plain -Pfocus=:feature-100-test :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,2941,2s,-1,45,23,15,12,,cold-native-3.log
+cold,single,native,4,0,gradle-8.14.9 -p <fixture-native> --console=plain -Pfocus=:feature-100-test :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,2726,2s,-1,45,23,15,12,,cold-native-4.log
+cold,single,dropbox,4,1,gradle-8.14.9 -p <fixture-dropbox> --console=plain :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,2730,2s,-1,45,23,15,12,,cold-dropbox-4.log
+cold,single,dropbox,5,0,gradle-8.14.9 -p <fixture-dropbox> --console=plain :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,2911,2s,-1,45,23,15,12,,cold-dropbox-5.log
+cold,single,native,5,1,gradle-8.14.9 -p <fixture-native> --console=plain -Pfocus=:feature-100-test :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,2679,2s,-1,45,23,15,12,,cold-native-5.log
+publish,single,dropbox,1,0,gradle-8.14.9 -p <fixture-dropbox> --console=plain -Pfocus.stagingDir=build/staging-ab/dropbox-1 :feature-100-api:publishAllPublicationsToLocalStagingRepository --offline,SUCCESSFUL,0,756,699ms,-1,14,54,11,7,,publish-dropbox-1.log
+publish,single,native,1,1,gradle-8.14.9 -p <fixture-native> --console=plain -Pfocus=:feature-100-test -Pfocus.stagingDir=build/staging-ab/native-1 :feature-100-api:publishAllPublicationsToLocalStagingRepository --offline,SUCCESSFUL,0,746,692ms,-1,14,54,11,7,,publish-native-1.log
+publish,single,native,2,0,gradle-8.14.9 -p <fixture-native> --console=plain -Pfocus=:feature-100-test -Pfocus.stagingDir=build/staging-ab/native-2 :feature-100-api:publishAllPublicationsToLocalStagingRepository --offline,SUCCESSFUL,0,848,797ms,-1,14,54,11,7,,publish-native-2.log
+publish,single,dropbox,2,1,gradle-8.14.9 -p <fixture-dropbox> --console=plain -Pfocus.stagingDir=build/staging-ab/dropbox-2 :feature-100-api:publishAllPublicationsToLocalStagingRepository --offline,SUCCESSFUL,0,739,684ms,-1,14,54,11,7,,publish-dropbox-2.log
+publish,single,dropbox,3,0,gradle-8.14.9 -p <fixture-dropbox> --console=plain -Pfocus.stagingDir=build/staging-ab/dropbox-3 :feature-100-api:publishAllPublicationsToLocalStagingRepository --offline,SUCCESSFUL,0,717,666ms,-1,14,54,11,7,,publish-dropbox-3.log
+publish,single,native,3,1,gradle-8.14.9 -p <fixture-native> --console=plain -Pfocus=:feature-100-test -Pfocus.stagingDir=build/staging-ab/native-3 :feature-100-api:publishAllPublicationsToLocalStagingRepository --offline,SUCCESSFUL,0,8045,7s,-1,14,54,11,7,,publish-native-3.log
+publish,single,native,4,0,gradle-8.14.9 -p <fixture-native> --console=plain -Pfocus=:feature-100-test -Pfocus.stagingDir=build/staging-ab/native-4 :feature-100-api:publishAllPublicationsToLocalStagingRepository --offline,SUCCESSFUL,0,1031,978ms,-1,14,54,11,7,,publish-native-4.log
+publish,single,dropbox,4,1,gradle-8.14.9 -p <fixture-dropbox> --console=plain -Pfocus.stagingDir=build/staging-ab/dropbox-4 :feature-100-api:publishAllPublicationsToLocalStagingRepository --offline,SUCCESSFUL,0,958,906ms,-1,14,54,11,7,,publish-dropbox-4.log
+publish,single,dropbox,5,0,gradle-8.14.9 -p <fixture-dropbox> --console=plain -Pfocus.stagingDir=build/staging-ab/dropbox-5 :feature-100-api:publishAllPublicationsToLocalStagingRepository --offline,SUCCESSFUL,0,972,917ms,-1,14,54,11,7,,publish-dropbox-5.log
+publish,single,native,5,1,gradle-8.14.9 -p <fixture-native> --console=plain -Pfocus=:feature-100-test -Pfocus.stagingDir=build/staging-ab/native-5 :feature-100-api:publishAllPublicationsToLocalStagingRepository --offline,SUCCESSFUL,0,868,813ms,-1,14,54,11,7,,publish-native-5.log
+full,single,dropbox,1,0,gradle-8.14.9 -p <fixture-dropbox> --console=plain :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,10098,10s,-1,6,2098,15,12,,full-dropbox-1.log
+full,single,native,1,1,gradle-8.14.9 -p <fixture-native> --console=plain :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,9930,9s,-1,6,2098,15,12,,full-native-1.log
+full,single,native,2,0,gradle-8.14.9 -p <fixture-native> --console=plain :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,8927,8s,-1,6,2098,15,12,,full-native-2.log
+full,single,dropbox,2,1,gradle-8.14.9 -p <fixture-dropbox> --console=plain :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,9403,9s,-1,6,2098,15,12,,full-dropbox-2.log
+full,single,dropbox,3,0,gradle-8.14.9 -p <fixture-dropbox> --console=plain :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,8352,8s,-1,6,2098,15,12,,full-dropbox-3.log
+full,single,native,3,1,gradle-8.14.9 -p <fixture-native> --console=plain :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,9272,9s,-1,6,2098,15,12,,full-native-3.log
+full,single,native,4,0,gradle-8.14.9 -p <fixture-native> --console=plain :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,8492,8s,-1,6,2098,15,12,,full-native-4.log
+full,single,dropbox,4,1,gradle-8.14.9 -p <fixture-dropbox> --console=plain :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,9035,8s,-1,6,2098,15,12,,full-dropbox-4.log
+full,single,dropbox,5,0,gradle-8.14.9 -p <fixture-dropbox> --console=plain :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,8380,8s,-1,6,2098,15,12,,full-dropbox-5.log
+full,single,native,5,1,gradle-8.14.9 -p <fixture-native> --console=plain :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,9190,9s,-1,6,2098,15,12,,full-native-5.log
