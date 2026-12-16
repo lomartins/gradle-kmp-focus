@@ -1,0 +1,31 @@
+scenario,variant,run,order,command,status,exit_code,wall_ms,gradle_reported,mode_reported,included_projects,graph_projects,tasks_executed,tasks_up_to_date,tasks_no_source,tasks_from_cache,log
+config,full,1,0,focusReport --offline,SUCCESSFUL,0,7089,6s,full,515,515,1,5,1,0,benchmarks/results/logs/config-full-1.log
+config,focused,1,1,-Pfocus=feature-100 focusReport --offline,SUCCESSFUL,0,802,708ms,focused,6,515,1,5,1,0,benchmarks/results/logs/config-focused-1.log
+config,focused,2,0,-Pfocus=feature-100 focusReport --offline,SUCCESSFUL,0,743,656ms,focused,6,515,1,5,1,0,benchmarks/results/logs/config-focused-2.log
+config,full,2,1,focusReport --offline,SUCCESSFUL,0,6950,6s,full,515,515,1,5,1,0,benchmarks/results/logs/config-full-2.log
+config,full,3,0,focusReport --offline,SUCCESSFUL,0,6762,6s,full,515,515,1,5,1,0,benchmarks/results/logs/config-full-3.log
+config,focused,3,1,-Pfocus=feature-100 focusReport --offline,SUCCESSFUL,0,758,667ms,focused,6,515,1,5,1,0,benchmarks/results/logs/config-focused-3.log
+config,focused,4,0,-Pfocus=feature-100 focusReport --offline,SUCCESSFUL,0,740,647ms,focused,6,515,1,5,1,0,benchmarks/results/logs/config-focused-4.log
+config,full,4,1,focusReport --offline,SUCCESSFUL,0,6871,6s,full,515,515,1,5,1,0,benchmarks/results/logs/config-full-4.log
+config,full,5,0,focusReport --offline,SUCCESSFUL,0,6598,6s,full,515,515,1,5,1,0,benchmarks/results/logs/config-full-5.log
+config,focused,5,1,-Pfocus=feature-100 focusReport --offline,SUCCESSFUL,0,729,635ms,focused,6,515,1,5,1,0,benchmarks/results/logs/config-focused-5.log
+noop,full,1,0,:feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,9494,9s,full,515,515,8,2096,15,0,benchmarks/results/logs/noop-full-1.log
+noop,focused,1,1,-Pfocus=feature-100 :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,1167,1s,focused,6,515,8,64,15,0,benchmarks/results/logs/noop-focused-1.log
+noop,focused,2,0,-Pfocus=feature-100 :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,834,749ms,focused,6,515,6,66,15,0,benchmarks/results/logs/noop-focused-2.log
+noop,full,2,1,:feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,9285,9s,full,515,515,8,2096,15,0,benchmarks/results/logs/noop-full-2.log
+noop,full,3,0,:feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,7706,7s,full,515,515,6,2098,15,0,benchmarks/results/logs/noop-full-3.log
+noop,focused,3,1,-Pfocus=feature-100 :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,1212,1s,focused,6,515,8,64,15,0,benchmarks/results/logs/noop-focused-3.log
+noop,focused,4,0,-Pfocus=feature-100 :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,902,812ms,focused,6,515,6,66,15,0,benchmarks/results/logs/noop-focused-4.log
+noop,full,4,1,:feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,9038,8s,full,515,515,8,2096,15,0,benchmarks/results/logs/noop-full-4.log
+noop,full,5,0,:feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,7557,7s,full,515,515,6,2098,15,0,benchmarks/results/logs/noop-full-5.log
+noop,focused,5,1,-Pfocus=feature-100 :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,1179,1s,focused,6,515,8,64,15,0,benchmarks/results/logs/noop-focused-5.log
+cold,full,1,0,:feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,9793,9s,full,515,515,49,2055,15,0,benchmarks/results/logs/cold-full-1.log
+cold,focused,1,1,-Pfocus=feature-100 :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,2765,2s,focused,6,515,49,23,15,0,benchmarks/results/logs/cold-focused-1.log
+cold,focused,2,0,-Pfocus=feature-100 :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,2745,2s,focused,6,515,47,25,15,0,benchmarks/results/logs/cold-focused-2.log
+cold,full,2,1,:feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,9475,9s,full,515,515,49,2055,15,0,benchmarks/results/logs/cold-full-2.log
+cold,full,3,0,:feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,9235,9s,full,515,515,47,2057,15,0,benchmarks/results/logs/cold-full-3.log
+cold,focused,3,1,-Pfocus=feature-100 :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,2555,2s,focused,6,515,49,23,15,0,benchmarks/results/logs/cold-focused-3.log
+cold,focused,4,0,-Pfocus=feature-100 :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,2688,2s,focused,6,515,47,25,15,0,benchmarks/results/logs/cold-focused-4.log
+cold,full,4,1,:feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,9648,9s,full,515,515,49,2055,15,0,benchmarks/results/logs/cold-full-4.log
+cold,full,5,0,:feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,8968,8s,full,515,515,47,2057,15,0,benchmarks/results/logs/cold-full-5.log
+cold,focused,5,1,-Pfocus=feature-100 :feature-100-test:jvmTest :feature-100-test:jsNodeTest --offline,SUCCESSFUL,0,2737,2s,focused,6,515,49,23,15,0,benchmarks/results/logs/cold-focused-5.log

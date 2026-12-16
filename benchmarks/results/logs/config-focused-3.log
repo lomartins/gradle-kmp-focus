@@ -1,0 +1,22 @@
+> Task :build-logic:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :build-logic:compileKotlin UP-TO-DATE
+> Task :build-logic:compileJava NO-SOURCE
+> Task :build-logic:pluginDescriptors UP-TO-DATE
+> Task :build-logic:processResources UP-TO-DATE
+> Task :build-logic:classes UP-TO-DATE
+> Task :build-logic:jar UP-TO-DATE
+focus: mode=focused source=-Pfocus selectors=feature-100 requested=4 included=6 graph=515
+
+> Task :focusReport
+focus: mode=focused includedProjects=7 (graph has 515) -> /home/lomartins/projects/gradle-kmp-focus/build/focus/projects.txt
+
+[Incubating] Problems report is available at: file:///home/lomartins/projects/gradle-kmp-focus/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.8.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 667ms
+5 actionable tasks: 1 executed, 4 up-to-date

@@ -1,0 +1,111 @@
+> Task :build-logic:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :build-logic:compileKotlin UP-TO-DATE
+> Task :build-logic:compileJava NO-SOURCE
+> Task :build-logic:pluginDescriptors UP-TO-DATE
+> Task :build-logic:processResources UP-TO-DATE
+> Task :build-logic:classes UP-TO-DATE
+> Task :build-logic:jar UP-TO-DATE
+focus: mode=focused source=-Pfocus selectors=feature-100 requested=4 included=6 graph=515
+> Task :feature-100-impl:kmpPartiallyResolvedDependenciesChecker
+> Task :feature-100-api:kmpPartiallyResolvedDependenciesChecker
+> Task :feature-100-impl:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :feature-100-api:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :platform-core:kmpPartiallyResolvedDependenciesChecker
+> Task :platform-core:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :feature-100-impl:jvmProcessResources NO-SOURCE
+> Task :feature-100-api:jvmProcessResources NO-SOURCE
+> Task :feature-100-impl:processJvmMainResources SKIPPED
+> Task :feature-100-api:processJvmMainResources SKIPPED
+> Task :kotlinKotlinNpmCachesSetup
+> Task :feature-100-test:kmpPartiallyResolvedDependenciesChecker
+> Task :feature-100-test:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :feature-100-test:compileKotlinJvm UP-TO-DATE
+> Task :platform-core:compileKotlinJvm UP-TO-DATE
+> Task :platform-core:compileJvmMainJava NO-SOURCE
+> Task :feature-100-test:compileJvmMainJava NO-SOURCE
+> Task :platform-core:jvmProcessResources NO-SOURCE
+> Task :platform-core:processJvmMainResources SKIPPED
+> Task :feature-100-test:jvmProcessResources NO-SOURCE
+> Task :platform-core:jvmMainClasses UP-TO-DATE
+> Task :feature-100-test:processJvmMainResources SKIPPED
+> Task :feature-100-test:jvmMainClasses UP-TO-DATE
+> Task :platform-core:jvmJar UP-TO-DATE
+> Task :feature-100-test:jvmJar UP-TO-DATE
+> Task :feature-100-test:jvmTestProcessResources NO-SOURCE
+> Task :feature-100-test:processJvmTestResources SKIPPED
+> Task :platform-core:jsPackageJson UP-TO-DATE
+> Task :feature-100-test:jsPackageJson UP-TO-DATE
+> Task :platform-core:jsTestPackageJson UP-TO-DATE
+> Task :platform-core:jsPublicPackageJson UP-TO-DATE
+> Task :feature-100-test:jsPublicPackageJson UP-TO-DATE
+> Task :platform-core:jsTestPublicPackageJson UP-TO-DATE
+> Task :feature-100-test:compileKotlinJs UP-TO-DATE
+> Task :platform-core:compileKotlinJs UP-TO-DATE
+> Task :feature-100-test:jsProcessResources NO-SOURCE
+> Task :feature-100-test:jsMainClasses UP-TO-DATE
+> Task :feature-100-test:jsTestProcessResources NO-SOURCE
+> Task :platform:kmpPartiallyResolvedDependenciesChecker
+> Task :platform:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :platform:compileKotlinJvm UP-TO-DATE
+> Task :platform:compileJvmMainJava NO-SOURCE
+> Task :platform:jvmProcessResources NO-SOURCE
+> Task :platform:processJvmMainResources SKIPPED
+> Task :platform:jvmMainClasses UP-TO-DATE
+> Task :platform:jvmJar UP-TO-DATE
+> Task :platform:jsPackageJson UP-TO-DATE
+> Task :platform:jsTestPackageJson UP-TO-DATE
+> Task :platform:jsPublicPackageJson UP-TO-DATE
+> Task :platform:jsTestPublicPackageJson UP-TO-DATE
+> Task :feature-100-api:compileKotlinJvm UP-TO-DATE
+> Task :platform:compileKotlinJs UP-TO-DATE
+> Task :feature-100-api:compileJvmMainJava NO-SOURCE
+> Task :feature-100-api:jvmMainClasses UP-TO-DATE
+> Task :feature-100-api:jvmJar UP-TO-DATE
+> Task :feature-100-api:jsPackageJson UP-TO-DATE
+> Task :feature-100-api:jsTestPackageJson UP-TO-DATE
+> Task :feature-100-api:jsPublicPackageJson UP-TO-DATE
+> Task :feature-100-api:jsTestPublicPackageJson UP-TO-DATE
+> Task :feature-100-api:compileKotlinJs UP-TO-DATE
+> Task :feature-100-impl:compileKotlinJvm UP-TO-DATE
+> Task :feature-100-impl:compileJvmMainJava NO-SOURCE
+> Task :feature-100-impl:jvmMainClasses UP-TO-DATE
+> Task :feature-100-impl:jvmJar UP-TO-DATE
+> Task :feature-100-impl:jsPackageJson UP-TO-DATE
+> Task :feature-100-impl:jsTestPackageJson UP-TO-DATE
+> Task :feature-100-sample:jsPackageJson UP-TO-DATE
+> Task :feature-100-impl:jsPublicPackageJson UP-TO-DATE
+> Task :feature-100-sample:jsTestPackageJson UP-TO-DATE
+> Task :feature-100-impl:jsTestPublicPackageJson UP-TO-DATE
+> Task :feature-100-sample:jsPublicPackageJson UP-TO-DATE
+> Task :feature-100-sample:jsTestPublicPackageJson UP-TO-DATE
+> Task :feature-100-impl:compileKotlinJs UP-TO-DATE
+> Task :feature-100-test:compileTestKotlinJvm UP-TO-DATE
+> Task :feature-100-test:compileJvmTestJava NO-SOURCE
+> Task :feature-100-test:jvmTestClasses UP-TO-DATE
+> Task :feature-100-test:jvmTest UP-TO-DATE
+> Task :feature-100-test:jsTestPackageJson UP-TO-DATE
+> Task :feature-100-test:jsTestPublicPackageJson UP-TO-DATE
+> Task :feature-100-test:compileTestKotlinJs UP-TO-DATE
+> Task :feature-100-test:jsTestClasses UP-TO-DATE
+> Task :feature-100-test:compileTestDevelopmentExecutableKotlinJs UP-TO-DATE
+> Task :feature-100-test:jsTestTestDevelopmentExecutableCompileSync UP-TO-DATE
+> Task :kotlinNodeJsSetup UP-TO-DATE
+> Task :kotlinRestoreYarnLock UP-TO-DATE
+> Task :kotlinYarnSetup UP-TO-DATE
+> Task :kotlinPackageJsonUmbrella UP-TO-DATE
+> Task :feature-100-test:kotlinNodeJsSetup UP-TO-DATE
+> Task :rootPackageJson
+> Task :kotlinNpmInstall
+> Task :kotlinStoreYarnLock UP-TO-DATE
+> Task :feature-100-test:jsNodeTest UP-TO-DATE
+
+[Incubating] Problems report is available at: file:///home/lomartins/projects/gradle-kmp-focus/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.8.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 1s
+62 actionable tasks: 8 executed, 54 up-to-date

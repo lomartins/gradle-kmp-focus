@@ -1,0 +1,7 @@
+scenario,variant,tasks_executed_median,included_projects,n,median_ms,min_ms,max_ms,mad_ms
+config,full,1,515,5,6871,6598,7089,109
+config,focused,1,6,5,743,729,802,14
+noop,full,8,515,5,9038,7557,9494,456
+noop,focused,8,6,5,1167,834,1212,45
+cold,full,49,515,5,9475,8968,9793,240
+cold,focused,49,6,5,2737,2555,2765,28

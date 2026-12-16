@@ -1,0 +1,6 @@
+# SHA-256 sums published by Gradle at https://services.gradle.org/distributions/<file>.sha256
+# Used by scripts/version_matrix.sh; the pinned wrapper sum lives in gradle/wrapper/gradle-wrapper.properties.
+a74b0d619ee5e00f660528209c00d653b176ff2bdd98f449573c5817c74cb8ff  gradle-8.14.9-bin.zip
+bbaeb2fef8710818cf0e261201dab964c572f92b942812df0c3620d62a529a01  gradle-9.6.0-bin.zip
+dce76f55f8e251a3a1f130eb120f30b3d271de2b76c9b0729d316b5a1b6dc01f  gradle-9.8.1-bin.zip
+b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b  gradle-9.9.4-bin.zip
