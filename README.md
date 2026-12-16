@@ -199,6 +199,41 @@ Kotlin/AGP compatibility tables. That document is published as-is:
 Where that research and the measured results in this repository disagree, the measured results win,
 and `docs/versions.md` is the authority on what was actually executed.
 
+## Roadmap
+
+What is shipped and verified in this repository, and what is deliberately still open. Everything in
+the first list has raw evidence committed under `benchmarks/results/` or reproducible through a
+script in `scripts/`; nothing in the second list is claimed anywhere in these docs.
+
+**Shipped**
+
+- [x] Focused project loading through a `Plugin<Settings>` on public Gradle API, no third-party plugin
+- [x] 515 independently configured projects from a deterministic generator with a byte-for-byte `--check`
+- [x] Single source of truth (`graph/graph.tsv`) shared by the settings plugin and the dependency declarations
+- [x] Selection via `-Pfocus`, environment variable, and a git-ignored `local.focus.properties` for IDE sync
+- [x] Fail-closed semantics for unknown selectors, unknown kinds, cycles and dangling edges (33 unit tests)
+- [x] Proof that excluded build scripts are never read (poisoned script fails the full build, passes focused)
+- [x] Real multiplatform code with JVM and Kotlin/JS (Node) tests
+- [x] Android `actual` implementations verified running on a device, APK built from the focused closure
+- [x] Publishing **correctness** to a local file repository: leaf-only repo fails an independent consumer, staged closure passes
+- [x] Benchmarks with n=5 alternating reversed pairs: configuration, up-to-date, cold compile
+- [x] IDE sync measured as a Tooling API model fetch, explicitly labelled a proxy
+- [x] Version matrix over Gradle 8.14.9 / 9.6.0 / 9.8.1 / 9.9.4 and two KGP versions, per-arm pass/fail
+
+**Open**
+
+- [ ] **Paired Maven publish timing.** `scripts/publish_check.sh` establishes correctness only and
+      carries no timing. A same-output full-versus-focused publish measurement (offline, a fresh
+      file repository per run, same target, n>=5 alternating) is not published yet, so no claim is
+      made about publish wall clock.
+- [ ] **End-to-end Android Studio sync.** The IDE numbers here are a Tooling API model fetch. A real
+      Studio sync, including indexing, has not been measured, and the proxy must not be read as one.
+- [ ] **Configuration cache and Isolated Projects.** Both are switched off for the measurements. How
+      focusing interacts with them, in particular whether per-selection configuration cache entries
+      erase the benefit for a developer who switches selections often, is unmeasured.
+- [ ] **Apple targets.** Only JVM, JS and Android are exercised; `iosArm64` and friends need macOS
+      and are out of scope for this machine.
+
 ## Honest limits
 
 Focusing removes projects from the build, so aggregate tasks become partial and CI must run
