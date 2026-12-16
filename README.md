@@ -3,6 +3,11 @@
 Focused project loading for a large Kotlin Multiplatform Gradle build, using **only Gradle's public
 `Settings` API** and no third-party focusing plugin.
 
+> **Adopting this in a production monorepo?** Read
+> [**`docs/production-adoption.md`**](docs/production-adoption.md): a phased, low-risk migration
+> guide for an existing 500+ module KMP build, including what this proof of concept does *not*
+> cover.
+
 A monorepo pays for every subproject on every invocation. This repository is a working proof of
 concept with **515 real, independently configured Gradle projects** (128 features x 4 modules, plus
 a 2-module platform hub and a standalone Android app) where a developer can load only what they
@@ -41,7 +46,8 @@ Median of 5 runs each, alternating full/focused pairs with the order reversed in
   mode that reproduces every file byte for byte.
 * `benchmarks/`, `scripts/`, `tooling/`, `verification/` - the measurement and proof harness.
 
-Read `docs/design.md` for how the filtering works, `docs/limitations.md` for what it costs.
+Read `docs/design.md` for how the filtering works, `docs/limitations.md` for what it costs, and
+`docs/production-adoption.md` for how to introduce it into an existing monorepo.
 
 ## Quick start
 
@@ -251,7 +257,8 @@ tooling/                Tooling API probe (IDE sync proxy)
 verification/consumer/  external consumer used to verify published artifacts
 benchmarks/             harness, raw per-run CSVs and summaries
 scripts/                poison, publish, android, version-matrix and IDE-proxy checks
-docs/                   research + sources, design, benchmarks, versions, android, limitations
+docs/                   research + sources, design, benchmarks, versions, android, limitations,
+                        production adoption guide
 ```
 
 ## License
